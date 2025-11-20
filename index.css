@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wood grain animation */
+@keyframes woodGrain {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+:root {
+  --background: hsl(60, 9%, 98%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(45, 93%, 47%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Custom Thai Buddhist temple colors */
+  --temple-gold: hsl(45, 93%, 47%);
+  --deep-gold: hsl(38, 74%, 38%);
+  --saddle-brown: hsl(25, 76%, 31%);
+  --sienna: hsl(19, 56%, 40%);
+  --steel-blue: hsl(207, 44%, 49%);
+  --dim-gray: hsl(120, 25%, 45%);
+  --warm-beige: hsl(60, 56%, 91%);
+  --soft-tan: hsl(28, 28%, 72%);
+  --dharma-dark: hsl(0, 0%, 18%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(45, 93%, 47%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased text-foreground min-h-screen;
+    background: 
+      linear-gradient(135deg, rgba(245, 222, 179, 0.98) 0%, rgba(218, 165, 32, 0.15) 50%, rgba(160, 82, 45, 0.08) 100%),
+      radial-gradient(ellipse 1200px 800px at 50% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 60%),
+      conic-gradient(from 45deg at 70% 30%, rgba(218, 165, 32, 0.05) 0deg, transparent 90deg, rgba(139, 69, 19, 0.03) 180deg, transparent 270deg),
+      linear-gradient(to bottom, #f4e7d1 0%, #e6d3a3 30%, #d4a574 100%);
+    background-attachment: fixed;
+    font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+    position: relative;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle 600px at 25% 25%, rgba(255, 215, 0, 0.06) 0%, transparent 50%),
+      radial-gradient(circle 400px at 75% 75%, rgba(218, 165, 32, 0.04) 0%, transparent 50%),
+      linear-gradient(45deg, 
+        transparent 20%, 
+        rgba(160, 82, 45, 0.015) 20.5%, 
+        rgba(160, 82, 45, 0.015) 21%, 
+        transparent 21.5%
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 80px,
+        rgba(139, 69, 19, 0.01) 80px,
+        rgba(139, 69, 19, 0.01) 82px
+      );
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(ellipse 800px 300px at 50% 0%, rgba(255, 248, 220, 0.3) 0%, transparent 70%),
+      linear-gradient(to bottom, rgba(255, 248, 220, 0.1) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .temple-gradient {
+    background: linear-gradient(135deg, var(--temple-gold), var(--deep-gold));
+  }
+  
+  .temple-courtyard-bg {
+    background: 
+      linear-gradient(135deg, 
+        rgba(255, 248, 220, 0.98) 0%, 
+        rgba(245, 222, 179, 0.96) 30%, 
+        rgba(218, 165, 32, 0.25) 70%, 
+        rgba(160, 82, 45, 0.15) 100%
+      ),
+      radial-gradient(ellipse 1000px 600px at 50% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(218, 165, 32, 0.08) 0%, transparent 30%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(160, 82, 45, 0.025) 60px,
+        rgba(160, 82, 45, 0.025) 62px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(139, 69, 19, 0.02) 60px,
+        rgba(139, 69, 19, 0.02) 62px
+      );
+    position: relative;
+    backdrop-filter: blur(0.5px);
+  }
+  
+  .temple-courtyard-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(ellipse 1200px 400px at 50% 0%, rgba(255, 215, 0, 0.08) 0%, transparent 60%),
+      radial-gradient(circle 800px at 20% 30%, rgba(218, 165, 32, 0.04) 0%, transparent 40%),
+      linear-gradient(to bottom, 
+        rgba(255, 248, 220, 0.15) 0%, 
+        transparent 25%, 
+        transparent 75%, 
+        rgba(139, 69, 19, 0.02) 100%
+      );
+    pointer-events: none;
+  }
+  
+  .temple-courtyard-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      conic-gradient(from 0deg at 30% 20%, 
+        rgba(255, 215, 0, 0.03) 0deg, 
+        transparent 60deg, 
+        rgba(218, 165, 32, 0.02) 120deg, 
+        transparent 180deg
+      );
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .temple-lighting {
+    background: 
+      radial-gradient(circle at top center, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+      linear-gradient(to bottom, rgba(255, 248, 220, 0.5) 0%, rgba(245, 222, 179, 0.2) 100%);
+  }
+  
+  .dharma-text {
+    color: var(--dharma-dark);
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-typing {
+    animation: typing 1.5s infinite;
+  }
+  
+  .animate-pulse-gentle {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-golden-glow {
+    animation: goldenGlow 3s ease-in-out infinite alternate;
+  }
+  
+  .animate-temple-breathing {
+    animation: templeBreathing 6s ease-in-out infinite;
+  }
+  
+  .animate-sunlight-drift {
+    animation: sunlightDrift 8s ease-in-out infinite;
+  }
+  
+  .animate-incense-float {
+    animation: incenseFloat 4s ease-in-out infinite alternate;
+  }
+  
+  .temple-stone-texture {
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        rgba(160, 82, 45, 0.02) 0px,
+        rgba(160, 82, 45, 0.02) 1px,
+        transparent 1px,
+        transparent 20px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(139, 69, 19, 0.015) 0px,
+        rgba(139, 69, 19, 0.015) 1px,
+        transparent 1px,
+        transparent 20px
+      );
+  }
+  
+  .temple-golden-accent {
+    background: linear-gradient(135deg, rgba(218, 165, 32, 0.15), rgba(255, 215, 0, 0.1));
+    border: 1px solid rgba(218, 165, 32, 0.2);
+  }
+  
+  .temple-inner-glow {
+    box-shadow: 
+      inset 0 1px 0 rgba(255, 248, 220, 0.4),
+      inset 0 -1px 0 rgba(160, 82, 45, 0.1),
+      0 0 20px rgba(218, 165, 32, 0.1);
+  }
+}
+
+@keyframes fadeIn {
+  0% { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideUp {
+  0% { 
+    transform: translateY(20px); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes typing {
+  0%, 60% { 
+    opacity: 1; 
+  }
+  30% { 
+    opacity: 0.5; 
+  }
+}
+
+@keyframes goldenGlow {
+  0% { 
+    box-shadow: 0 0 20px rgba(218, 165, 32, 0.1);
+  }
+  100% { 
+    box-shadow: 0 0 30px rgba(218, 165, 32, 0.2), 0 0 60px rgba(255, 215, 0, 0.1);
+  }
+}
+
+@keyframes templeBreathing {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% { 
+    transform: scale(1.002);
+    opacity: 1;
+  }
+}
+
+@keyframes sunlightDrift {
+  0%, 100% { 
+    background-position: 0% 0%, 100% 100%;
+  }
+  25% { 
+    background-position: 25% 10%, 80% 90%;
+  }
+  50% { 
+    background-position: 50% 20%, 60% 80%;
+  }
+  75% { 
+    background-position: 75% 10%, 40% 90%;
+  }
+}
+
+@keyframes incenseFloat {
+  0% { 
+    transform: translateY(0px);
+    opacity: 0.6;
+  }
+  100% { 
+    transform: translateY(-3px);
+    opacity: 0.8;
+  }
+}
+
+/* Custom scrollbar for chat messages */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(245, 222, 179, 0.3);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(218, 165, 32, 0.4), rgba(184, 134, 11, 0.6));
+  border-radius: 3px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, rgba(218, 165, 32, 0.6), rgba(184, 134, 11, 0.8));
+  box-shadow: 0 0 5px rgba(218, 165, 32, 0.3);
+}
